@@ -1,0 +1,30 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Dashboard</h1>
+<div class="stats">
+  <div class="card">Total trades: <strong>{{ total }}</strong></div>
+  <div class="card">Win rate: <strong>{{ win_rate }}%</strong></div>
+  <div class="card">Average R: <strong>{{ avg_r }}</strong></div>
+</div>
+<div class="cards">
+  {% for t in trades %}
+  <div class="trade-card">
+    <div class="title">{{ t.pair }} - {{ t.direction }}</div>
+    <div>
+      Entry: {{ t.entry_price }} SL: {{ t.stop_loss }} TP: {{ t.take_profit }}
+    </div>
+    <a href="{{ url_for('trades.detail', trade_id=t.id) }}">View</a>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- AI helper anchor / summary -->
+<section id="ai">
+  <h2 style="margin-top: 18px">AI Helper Summary</h2>
+  <div class="card">
+    <div style="color: var(--muted)">
+      Get quick AI insights for new setups from the New Trade flow or open a
+      trade to view its AI review.
+    </div>
+  </div>
+</section>
+{% endblock %}

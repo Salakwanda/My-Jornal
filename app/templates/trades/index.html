@@ -1,0 +1,24 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Your Trades</h1>
+<a href="{{ url_for('trades.create_trade') }}" class="btn">New Trade</a>
+<div class="cards">
+  {% for t in trades %} {% set cls = 'neutral' %} {% if t.result == 'Win' %}{%
+  set cls = 'win' %}{% elif t.result == 'Loss' %}{% set cls = 'loss' %}{% endif
+  %}
+  <a
+    href="{{ url_for('trades.detail', trade_id=t.id) }}"
+    class="trade-card {{ cls }}"
+  >
+    <div class="title">{{ t.pair }} - {{ t.direction }}</div>
+    <div>
+      Entry: {{ t.entry_price }} SL: {{ t.stop_loss }} TP: {{ t.take_profit }}
+    </div>
+    <div style="color: var(--muted); font-size: 13px">
+      Result: {{ t.result or 'Open' }}
+    </div>
+  </a>
+  {% endfor %} {% else %}
+  <div>No trades yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %} {% block content %}
+<h1>Trade Detail</h1>
+
+{% set pill = 'neutral' %} {% if trade.result == 'Win' %}{% set pill = 'win'
+%}{% elif trade.result == 'Loss' %}{% set pill = 'loss' %}{% endif %}
+<div style="margin-bottom: 10px">
+  <div class="result-pill {{ pill }}">{{ trade.result or 'Open' }}</div>
+</div>
+
+<div class="card">
+  <div class="section-title">Overview</div>
+  <div>Pair: {{ trade.pair }}</div>
+  <div>Direction: {{ trade.direction }}</div>
+  <div>Entry: {{ trade.entry_price }}</div>
+  <div>SL: {{ trade.stop_loss }}</div>
+  <div>TP: {{ trade.take_profit }}</div>
+  <div>Risk %: {{ trade.risk_pct }}</div>
+
+  <div class="divider"></div>
+
+  <div class="section-title">Review</div>
+  <div>Result: {{ trade.result }}</div>
+  <div>P/L: {{ trade.pl }}</div>
+  <div>R multiple: {{ trade.r_multiple }}</div>
+</div>
+
+{% if ai %}
+<div class="ai-card" role="region" aria-label="AI review">
+  <div class="ai-header">
+    <div><strong>🤖 AI Trade Review</strong></div>
+    <div class="ai-meta">Compliance {{ ai.compliance }}%</div>
+  </div>
+  <div class="ai-meta">
+    Historical: {{ ai.historical.win_rate or 'N/A' }}% (n={{
+    ai.historical.sample_size or 0 }}, {{ ai.historical.confidence }})
+  </div>
+  <div class="ai-meta">
+    Confidence: {{ ai.historical.confidence }} — based on {{
+    ai.historical.sample_size or 0 }} similar trades.
+  </div>
+  <div class="ai-meta">Risk Rating: <strong>{{ ai.risk_rating }}</strong></div>
+  <div class="ai-insight">{{ ai.insight }}</div>
+</div>
+{% endif %} {% endblock %}

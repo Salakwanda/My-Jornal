@@ -1,0 +1,25 @@
+{% extends 'base.html' %} {% block content %}
+<div
+  class="card"
+  style="
+    max-width: 420px;
+    margin: 36px auto;
+    padding: 20px;
+    animation: fadeIn 0.28s ease;
+  "
+>
+  <h2 style="margin-top: 0">Welcome back</h2>
+  <p style="color: var(--muted); margin-top: 0; margin-bottom: 10px">
+    Log in to your trading journal
+  </p>
+  <form method="post">
+    <label>Username</label>
+    <input type="text" name="username" required />
+    <label>Password</label>
+    <input type="password" name="password" required />
+    <div style="display: flex; justify-content: flex-end; margin-top: 10px">
+      <button class="btn" type="submit">Login</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
