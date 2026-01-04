@@ -55,6 +55,7 @@ def historical_stats(trade, db_session):
         confidence = 'Medium'
     else:
         confidence = 'High'
+        
 
     return {
         'sample_size': sample_size,

@@ -170,10 +170,22 @@ label {
 }
 .nav-item .icon {
   font-size: 18px;
+  color: inherit;
 }
 .nav-item.active {
   color: var(--accent);
   font-weight: 700;
+}
+
+/* Ensure nav labels and icons are visible */
+.bottom-nav .nav-item .label {
+  font-size: 11px;
+  color: inherit;
+  display: block;
+}
+.bottom-nav .nav-action .label,
+.bottom-nav .nav-action .icon {
+  color: var(--bg) !important;
 }
 
 /* Steps for trade form */
